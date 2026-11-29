@@ -11,7 +11,7 @@ body {
   padding: 20px;
 }
 
-/* Welcome Front Page Styles */
+/* Welcome Screen */
 .welcome-screen {
   max-width: 680px;
   margin: 70px auto;
@@ -19,7 +19,7 @@ body {
   padding: 55px 30px;
   border-radius: 14px;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
   border-top: 8px solid #1e3a8a;
 }
 
@@ -37,63 +37,37 @@ body {
 
 .enter-shop-btn {
   background: #16a34a;
-  color: #fff;
+  color: white;
   border: none;
   padding: 16px 34px;
   border-radius: 8px;
   font-size: 1.15rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
-  transition: background 0.2s, transform 0.15s;
 }
 
 .enter-shop-btn:hover {
   background: #15803d;
-  transform: translateY(-2px);
 }
 
-/* Main Shop View (Hidden initially) */
+/* Shop Section */
 #shopSection {
   display: none;
 }
 
 .container {
-  max-width: 1320px;
-  margin: 0 auto;
+  max-width: 1040px;
+  margin: auto;
   display: grid;
-  grid-template-columns: 1.45fr 1fr 0.95fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 20px;
-  align-items: start;
-}
-
-@media (max-width: 1024px) {
-  .container {
-    grid-template-columns: 1fr 1fr;
-  }
-  .budget-card {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
-  .welcome-screen {
-    margin: 30px auto;
-    padding: 40px 20px;
-  }
-  .welcome-screen h1 {
-    font-size: 1.65rem;
-  }
 }
 
 header {
-  max-width: 1320px;
-  margin: 0 auto 20px auto;
+  max-width: 1040px;
+  margin: 0 auto 20px;
   background: #1e3a8a;
-  color: #fff;
+  color: white;
   padding: 18px 24px;
   border-radius: 10px;
   display: flex;
@@ -114,24 +88,19 @@ header h1 {
 }
 
 .back-home-btn {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.35);
   padding: 6px 12px;
   border-radius: 6px;
-  font-size: 0.85rem;
   cursor: pointer;
 }
 
-.back-home-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
 .card {
-  background: #fff;
+  background: white;
   border-radius: 10px;
   padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .card h2 {
@@ -142,7 +111,7 @@ header h1 {
   padding-bottom: 8px;
 }
 
-/* Search Bar Styles */
+/* Search */
 .search-bar-wrap {
   display: flex;
   gap: 8px;
@@ -151,12 +120,12 @@ header h1 {
 
 .search-input {
   flex: 1;
+  min-width: 0;
   padding: 10px 14px;
   border: 2px solid #cbd5e1;
   border-radius: 8px;
   font-size: 0.98rem;
   outline: none;
-  transition: border-color 0.2s;
 }
 
 .search-input:focus {
@@ -164,6 +133,7 @@ header h1 {
 }
 
 .search-clear-btn {
+  display: none;
   background: #e2e8f0;
   color: #334155;
   border: none;
@@ -171,11 +141,6 @@ header h1 {
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
-  display: none;
-}
-
-.search-clear-btn:hover {
-  background: #cbd5e1;
 }
 
 .no-results {
@@ -183,13 +148,12 @@ header h1 {
   text-align: center;
   color: #6b7280;
   padding: 30px 10px;
-  font-size: 0.98rem;
 }
 
-/* Item Grid */
+/* Items Grid */
 .items-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 12px;
 }
 
@@ -202,24 +166,24 @@ header h1 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  gap: 10px;
+  transition: 0.15s;
 }
 
 .item-box:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.07);
 }
 
 .item-name {
   font-weight: 600;
-  font-size: 0.96rem;
-  margin-bottom: 8px;
+  font-size: 0.98rem;
   line-height: 1.35;
 }
 
 .price-btn {
   background: #16a34a;
-  color: #fff;
+  color: white;
   border: none;
   padding: 9px 12px;
   border-radius: 6px;
@@ -227,14 +191,13 @@ header h1 {
   font-weight: 600;
   cursor: pointer;
   width: 100%;
-  transition: background 0.2s;
 }
 
 .price-btn:hover {
   background: #15803d;
 }
 
-/* Customer Total Section */
+/* Customer Bill */
 .items-taken-list {
   min-height: 180px;
   max-height: 360px;
@@ -249,12 +212,14 @@ header h1 {
   padding: 10px 0;
   border-bottom: 1px dashed #d1d5db;
   font-size: 0.95rem;
+  gap: 8px;
 }
 
 .taken-row-info span {
   display: block;
   font-size: 0.82rem;
   color: #6b7280;
+  margin: 4px 0;
 }
 
 .remove-btn {
@@ -262,8 +227,7 @@ header h1 {
   color: #dc2626;
   border: none;
   border-radius: 4px;
-  padding: 4px 8px;
-  margin-left: 10px;
+  padding: 6px 9px;
   cursor: pointer;
   font-weight: bold;
 }
@@ -290,8 +254,6 @@ header h1 {
   font-size: 0.95rem;
   color: #1e40af;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   margin-bottom: 4px;
 }
 
@@ -305,7 +267,7 @@ header h1 {
   width: 100%;
   padding: 12px;
   background: #ef4444;
-  color: #fff;
+  color: white;
   border: none;
   border-radius: 6px;
   font-size: 0.95rem;
@@ -323,139 +285,41 @@ header h1 {
   margin-top: 55px;
 }
 
-/* 3rd Column: Price-to-Grams Checker */
-.budget-field {
-  margin-bottom: 14px;
-}
-
-.budget-field label {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 6px;
-}
-
-.budget-select,
-.budget-input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 2px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.96rem;
-  outline: none;
-  background: #fff;
-  transition: border-color 0.2s;
-}
-
-.budget-select:focus,
-.budget-input:focus {
-  border-color: #2563eb;
-}
-
-.quick-rupee-btns {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.quick-rs-btn {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 6px 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #1e3a8a;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.quick-rs-btn:hover {
-  background: #e0e7ff;
-  border-color: #93c5fd;
-}
-
-.grams-result-box {
-  background: #fefce8;
-  border: 2px solid #fde047;
-  border-radius: 10px;
-  padding: 16px;
-  text-align: center;
-  margin: 16px 0 14px 0;
-}
-
-.grams-result-label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #854d0e;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  margin-bottom: 4px;
-}
-
-.grams-result-value {
-  font-size: 1.9rem;
-  font-weight: 800;
-  color: #a16207;
-}
-
-.grams-result-sub {
-  font-size: 0.85rem;
-  color: #713f12;
-  margin-top: 4px;
-}
-
-.add-budget-btn {
-  width: 100%;
-  padding: 12px;
-  background: #2563eb;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.add-budget-btn:hover {
-  background: #1d4ed8;
-}
-
-.add-budget-btn:disabled {
-  background: #94a3b8;
-  cursor: not-allowed;
-}
-
-/* Modal Styles */
+/* Quantity Modal */
 .modal-overlay {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0,0,0,0.55);
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  padding: 15px;
 }
 
 .modal-box {
-  background: #fff;
+  background: white;
   width: 92%;
   max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   animation: popIn 0.18s ease-out;
 }
 
 @keyframes popIn {
-  from { transform: scale(0.92); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .modal-header {
@@ -469,6 +333,11 @@ header h1 {
   color: #4b5563;
   margin-bottom: 16px;
   font-size: 0.95rem;
+}
+
+.question {
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .qty-options {
@@ -485,11 +354,10 @@ header h1 {
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-  text-align: center;
-  transition: all 0.15s;
 }
 
-.qty-btn.active, .qty-btn:hover {
+.qty-btn.active,
+.qty-btn:hover {
   border-color: #2563eb;
   background: #eff6ff;
   color: #1d4ed8;
@@ -509,8 +377,14 @@ header h1 {
   align-items: center;
 }
 
+.custom-qty label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .custom-qty input {
   flex: 1;
+  min-width: 0;
   padding: 9px 12px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
@@ -534,7 +408,6 @@ header h1 {
   font-weight: 600;
   color: #374151;
   margin-bottom: 12px;
-  font-size: 0.98rem;
 }
 
 .modal-actions {
@@ -543,32 +416,22 @@ header h1 {
   gap: 10px;
 }
 
-.btn-anything-else {
-  background: #2563eb;
-  color: #fff;
+.btn-anything-else,
+.btn-done {
+  color: white;
   border: none;
-  padding: 12px;
+  padding: 12px 8px;
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.btn-anything-else:hover {
-  background: #1d4ed8;
+.btn-anything-else {
+  background: #2563eb;
 }
 
 .btn-done {
   background: #16a34a;
-  color: #fff;
-  border: none;
-  padding: 12px;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-done:hover {
-  background: #15803d;
 }
 
 .btn-cancel {
@@ -580,4 +443,39 @@ header h1 {
   cursor: pointer;
   padding: 6px;
   font-size: 0.9rem;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-screen {
+    margin: 30px auto;
+    padding: 40px 20px;
+  }
+
+  .welcome-screen h1 {
+    font-size: 1.65rem;
+  }
+
+  header {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .qty-options {
+    gap: 5px;
+  }
+
+  .qty-btn {
+    padding: 10px 4px;
+    font-size: 0.85rem;
+  }
 }
