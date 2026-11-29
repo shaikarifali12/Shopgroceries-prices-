@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groceries Shop</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Welcome Screen -->
+
+<div class="welcome-screen" id="welcomeScreen">
+
+  <h1>Welcome to the Groceries Shop !!</h1>
+
+  <p>
+    Fresh groceries at daily rates.
+    Check prices and calculate customer bills easily.
+  </p>
+
+  <button class="btn-primary" onclick="showPriceDetails()">
+    Click to See Price Details
+  </button>
+
+</div>
+
+
+<!-- Shop Section -->
+
+<div id="shopSection">
+
+<header>
+
+  <h1>Groceries Shop - Daily Rate List</h1>
+
+  <button class="btn-primary" onclick="showWelcome()">
+    Home
+  </button>
+
+</header>
+
+
+<div class="container">
+
+<!-- Price List -->
+
+<div class="card">
+
+<h2>Daily Price List</h2>
+
+<input
+  type="text"
+  id="searchInput"
+  class="search-input"
+  placeholder="Search grocery items..."
+  oninput="renderPriceList()"
+>
+
+<table>
+
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Rate</th>
+  <th>KG</th>
+  <th>Grams</th>
+  <th>Add</th>
+</tr>
+</thead>
+
+<tbody id="priceTableBody"></tbody>
+
+</table>
+
+</div>
+
+
+<!-- Customer Bill -->
+
+<div class="card">
+
+<h2>Customer Bill</h2>
+
+<table>
+
+<thead>
+<tr>
+  <th>Item</th>
+  <th>KG</th>
+  <th>Grams</th>
+  <th>Total</th>
+  <th>Remove</th>
+</tr>
+</thead>
+
+<tbody id="cartBody"></tbody>
+
+</table>
+
+<div class="total-box">
+
+  <span>Grand Total:</span>
+
+  <span id="grandTotal">₹0.00</span>
+
+</div>
+
+<button class="btn-clear" onclick="clearCart()">
+  Clear Bill
+</button>
+
+<button class="btn-primary" onclick="checkout()">
+  Checkout
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- Receipt -->
+
+<div class="modal" id="receiptModal">
+
+<div class="modal-content">
+
+<h2>Customer Receipt</h2>
+
+<p id="modalSummary"></p>
+
+<button class="btn-close" onclick="closeModal()">
+  Close
+</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
