@@ -1,33 +1,30 @@
 // Grocery Shop Items and Prices
+// Grocery Shop Items and Updated Prices
 const items = [
-  { id: 1, name: "Coconut", pricePerKg: 240, keywords: "kobbari kobari kobbari kaya" },
-  { id: 2, name: "Tamarind", pricePerKg: 170, keywords: "chintapandu chinthapandu chinta pandu" },
-  { id: 3, name: "Toor Dal", pricePerKg: 160, keywords: "kandi pappu kandipappu kandulu" },
-  { id: 4, name: "Chana Dal", pricePerKg: 120, keywords: "sanaga pappu sanagapappu senaga" },
-  { id: 5, name: "Urad Dal", pricePerKg: 150, keywords: "minapa pappu minapappu minamulu" },
-  { id: 6, name: "Moong Dal", pricePerKg: 120, keywords: "pesara pappu pesarapappu pesalu" },
-  { id: 7, name: "Red Item", pricePerKg: 45, keywords: "erra yerra red" },
-  { id: 8, name: "White Item", pricePerKg: 160, keywords: "thella tella white" },
-  { id: 9, name: "Loose Oil", pricePerKg: 170, keywords: "nune noone loose oil" },
-  { id: 10, name: "Oil Packet", pricePerKg: 150, keywords: "nune noone packet oil" },
-  { id: 11, name: "Atta", pricePerKg: 48, keywords: "aata atta godhuma pindi" },
-  { id: 12, name: "Idli Rava", pricePerKg: 45, keywords: "idli ravva rava" },
-  { id: 13, name: "Upma Rava", pricePerKg: 60, keywords: "upma ravva rava bombay rava" },
-  { id: 14, name: "Sugar", pricePerKg: 65, keywords: "chakkera chekkera panchadara sugar" },
-  { id: 15, name: "Peanuts", pricePerKg: 130, keywords: "pappulu verusenaga palli groundnuts" },
-  { id: 16, name: "Coriander Seeds", pricePerKg: 220, keywords: "dhaniyalu daniyalu" },
-  { id: 17, name: "Seeds", pricePerKg: 180, keywords: "vithanalu vittanalu nuvvulu" },
-  { id: 18, name: "Jaggery", pricePerKg: 80, keywords: "bellam" },
-  { id: 19, name: "Dry Red Chilli", pricePerKg: 320, keywords: "endumirchi endu mirchi mirapakayalu" },
-  { id: 20, name: "Masoori Rice", pricePerKg: 80, keywords: "masoori biyyam biyam sona masoori" },
-  { id: 21, name: "Cumin", pricePerKg: 20, keywords: "jeelakarra jilakarra peddadi jeera" },
-  { id: 22, name: "Mustard", pricePerKg: 20, keywords: "aavalu avalu" },
-  { id: 23, name: "Fenugreek", pricePerKg: 20, keywords: "menthulu mentulu" },
-  { id: 24, name: "Soap 3-Pack", pricePerKg: 120, keywords: "sabbu sabbulu soap" },
-  { id: 25, name: "Onions", pricePerKg: 15, keywords: "ullipayalu ullipaya ulli erragadda" },
-  { id: 26, name: "Potatoes", pricePerKg: 15, keywords: "bangaladumpalu bangala dumpa aalu" }
+  { id: 1, name: "Kobbari", pricePerKg: 240, keywords: "coconut kobbari kobari" },
+  { id: 2, name: "Chintapandu", pricePerKg: 180, keywords: "tamarind chinta pandu chinthapandu" },
+  { id: 3, name: "Kandi Pappu", pricePerKg: 170, keywords: "toor dal kandipappu kandi" },
+  { id: 4, name: "Sanaga Pappu", pricePerKg: 120, keywords: "chana dal senaga sanagapappu" },
+  { id: 5, name: "Minapa Pappu", pricePerKg: 140, keywords: "urad dal minapa minapappu" },
+  { id: 6, name: "Pesara Pappu", pricePerKg: 130, keywords: "moong dal pesalu pesarapappu" },
+  { id: 7, name: "Erra Karam", pricePerKg: 45, keywords: "erra karam red chilli" },
+  { id: 8, name: "Thella Karam", pricePerKg: 60, keywords: "thella karam white" },
+  { id: 9, name: "Loose Nune", pricePerKg: 200, keywords: "loose oil nune noone" },
+  { id: 10, name: "Packet Nune", pricePerKg: 160, keywords: "packet oil nune noone" },
+  { id: 11, name: "Bellam", pricePerKg: 150, keywords: "jaggery bellam" },
+  { id: 12, name: "Jeelakarra", pricePerKg: 50, keywords: "cumin jeera jeelakarra" },
+  { id: 13, name: "Aavalu", pricePerKg: 45, keywords: "mustard avalu" },
+  { id: 14, name: "Menthulu", pricePerKg: 60, keywords: "fenugreek menthulu mentulu" },
+  { id: 15, name: "Ravvalu", pricePerKg: 65, keywords: "rava ravva" },
+  { id: 16, name: "Verusenagalu", pricePerKg: 130, keywords: "peanuts palli groundnuts" },
+  { id: 17, name: "Dhaniyalu", pricePerKg: 220, keywords: "coriander seeds daniyalu" },
+  { id: 18, name: "Vittanalu", pricePerKg: 180, keywords: "seeds vittanalu vithanalu" },
+  { id: 19, name: "Jeera", pricePerKg: 80, keywords: "jeera jeelakarra" },
+  { id: 20, name: "Endu Mirchi", pricePerKg: 320, keywords: "dry red chilli endumirchi" },
+  { id: 21, name: "Masoori Biyyam", pricePerKg: 80, keywords: "rice biyyam biyam" },
+  { id: 22, name: "Aavalu", pricePerKg: 20, keywords: "mustard avalu" },
+  { id: 23, name: "Menthulu", pricePerKg: 20, keywords: "fenugreek menthulu" }
 ];
-
 // Customer Details
 let customerItems = [];
 let currentItem = null;
