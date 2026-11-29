@@ -1,147 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Groceries Shop</title>
-
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Price List & Customer Total</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
-<!-- Welcome Screen -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <h1>Welcome to the Groceries Shop !!</h1>
+    <p>Fresh groceries at daily per-kg rates. Check our price list and calculate your total easily.</p>
+    <button class="enter-shop-btn" onclick="showPriceDetails()">Click to See Price Details</button>
+  </div>
 
-<div class="welcome-screen" id="welcomeScreen">
+  <div id="shopSection">
+    <header>
+      <h1>My Shop Price List</h1>
+      <div class="header-right">
+        <div>Click price to calculate</div>
+        <button class="back-home-btn" onclick="showWelcomeScreen()">Home</button>
+      </div>
+    </header>
 
-  <h1>Welcome to the Groceries Shop !!</h1>
+    <div class="container">
+      <div class="card">
+        <h2>Shop Items (Price Per Kg / Pack)</h2>
 
-  <p>
-    Fresh groceries at daily rates.
-    Check prices and calculate customer bills easily.
-  </p>
+        <div class="search-bar-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search (e.g. Kandi, Chakkera, Bellam, Sugar, Dal)..."
+            oninput="filterItems()"
+          />
+          <button id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()">Clear</button>
+        </div>
 
-  <button class="btn-primary" onclick="showPriceDetails()">
-    Click to See Price Details
-  </button>
+        <div class="items-grid" id="itemsGrid"></div>
+      </div>
 
-</div>
+      <div class="card">
+        <h2>Total of This Customer</h2>
+        <div class="items-taken-list" id="customerList">
+          <p class="empty-msg">No items added yet.<br>Click any item's price button to start.</p>
+        </div>
 
+        <div class="summary-strip">
+          <span>Total Items Taken:</span>
+          <strong id="itemCount">0 items</strong>
+        </div>
 
-<!-- Shop Section -->
+        <div class="total-box">
+          <div class="total-label">Total Amount to Pay</div>
+          <div class="total-amount" id="grandTotal">₹0.00</div>
+        </div>
 
-<div id="shopSection">
+        <button class="clear-btn" onclick="resetCustomer()">Next Customer / Reset Total</button>
+      </div>
 
-<header>
+      <div class="card budget-card">
+        <h2>Price to Grams Checker</h2>
 
-  <h1>Groceries Shop - Daily Rate List</h1>
+        <div class="budget-field">
+          <label for="budgetItemSelect">1. Select Item</label>
+          <select id="budgetItemSelect" class="budget-select" onchange="calculateGramsFromRupees()"></select>
+        </div>
 
-  <button class="btn-primary" onclick="showWelcome()">
-    Home
-  </button>
+        <div class="budget-field">
+          <label for="budgetAmountInput">2. Customer's Amount (₹)</label>
+          <input
+            type="number"
+            id="budgetAmountInput"
+            class="budget-input"
+            min="1"
+            step="1"
+            placeholder="e.g. 20, 30, 50, 100"
+            oninput="calculateGramsFromRupees()"
+          />
+          <div class="quick-rupee-btns">
+            <button type="button" class="quick-rs-btn" onclick="setQuickRupees(10)">₹10</button>
+            <button type="button" class="quick-rs-btn" onclick="setQuickRupees(20)">₹20</button>
+            <button type="button" class="quick-rs-btn" onclick="setQuickRupees(50)">₹50</button>
+            <button type="button" class="quick-rs-btn" onclick="setQuickRupees(100)">₹100</button>
+          </div>
+        </div>
 
-</header>
+        <div class="grams-result-box">
+          <div class="grams-result-label">Customer Gets Quantity</div>
+          <div class="grams-result-value" id="gramsOutput">0 g</div>
+          <div class="grams-result-sub" id="gramsSubOutput">Enter amount to check weight</div>
+        </div>
 
+        <button type="button" id="addBudgetItemBtn" class="add-budget-btn" onclick="addBudgetItemToBill()" disabled>
+          + Add This to Customer Total
+        </button>
+      </div>
+    </div>
+  </div>
 
-<div class="container">
+  <div class="modal-overlay" id="qtyModal">
+    <div class="modal-box">
+      <div class="modal-header" id="modalItemName">Item Name</div>
+      <div class="modal-sub" id="modalItemRate">Rate: ₹0 / kg</div>
 
-<!-- Price List -->
+      <p style="font-weight:600; margin-bottom:8px;">How much quantity did the customer take?</p>
+      <div class="qty-options">
+        <button class="qty-btn active" id="btn1kg" onclick="selectPreset(1, '1 kg', this)">
+          1 kg
+          <small>1000 g</small>
+        </button>
+        <button class="qty-btn" id="btnHalf" onclick="selectPreset(0.5, 'Half kg', this)">
+          Half kg
+          <small>500 g</small>
+        </button>
+        <button class="qty-btn" id="btnQuarter" onclick="selectPreset(0.25, '1/4th kg', this)">
+          1/4th kg
+          <small>250 g</small>
+        </button>
+      </div>
 
-<div class="card">
+      <div class="custom-qty">
+        <label for="customKg" style="font-size:0.9rem; font-weight:600;">Or custom (kg):</label>
+        <input type="number" id="customKg" step="0.05" min="0.05" placeholder="e.g. 2 or 1.5" oninput="selectCustom(this.value)" />
+      </div>
 
-<h2>Daily Price List</h2>
+      <div class="preview-amount" id="itemCalcPreview">Item Amount: ₹0.00</div>
 
-<input
-  type="text"
-  id="searchInput"
-  class="search-input"
-  placeholder="Search grocery items..."
-  oninput="renderPriceList()"
->
+      <div class="prompt-question">Anything else?</div>
+      <div class="modal-actions">
+        <button class="btn-anything-else" onclick="confirmItem(true)">Yes, Anything Else</button>
+        <button class="btn-done" onclick="confirmItem(false)">No, Show Total</button>
+      </div>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
 
-<table>
-
-<thead>
-<tr>
-  <th>Item</th>
-  <th>Rate</th>
-  <th>KG</th>
-  <th>Grams</th>
-  <th>Add</th>
-</tr>
-</thead>
-
-<tbody id="priceTableBody"></tbody>
-
-</table>
-
-</div>
-
-
-<!-- Customer Bill -->
-
-<div class="card">
-
-<h2>Customer Bill</h2>
-
-<table>
-
-<thead>
-<tr>
-  <th>Item</th>
-  <th>KG</th>
-  <th>Grams</th>
-  <th>Total</th>
-  <th>Remove</th>
-</tr>
-</thead>
-
-<tbody id="cartBody"></tbody>
-
-</table>
-
-<div class="total-box">
-
-  <span>Grand Total:</span>
-
-  <span id="grandTotal">₹0.00</span>
-
-</div>
-
-<button class="btn-clear" onclick="clearCart()">
-  Clear Bill
-</button>
-
-<button class="btn-primary" onclick="checkout()">
-  Checkout
-</button>
-
-</div>
-
-</div>
-</div>
-
-
-<!-- Receipt -->
-
-<div class="modal" id="receiptModal">
-
-<div class="modal-content">
-
-<h2>Customer Receipt</h2>
-
-<p id="modalSummary"></p>
-
-<button class="btn-close" onclick="closeModal()">
-  Close
-</button>
-
-</div>
-
-</div>
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
